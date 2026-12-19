@@ -1,33 +1,86 @@
-
-import pandas as pd
 import json
 from pathlib import Path
 from datetime import datetime, timezone
 
-# --------------------------------
-# 1. FILE PATHS
-# --------------------------------
-
-BASE_DIR = Path(__file__).resolve().parent
-
-INPUT_FILE = BASE_DIR / "findings.csv"
-CONFIG_FILE = BASE_DIR / "risk_config.json"
-OUTPUT_FILE = BASE_DIR / "risk_report.csv"
+import pandas as pd
 
 
-# --------------------------------
-# 2. LOAD CONFIGURATION
-# --------------------------------
+# =====================================================
+# 1. PROJECT PATHS
+# =====================================================
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+
+CONFIG_FILE = ROOT_DIR / "config" / "risk_config.json"
+INPUT_FILE = ROOT_DIR / "data" / "findings.csv"
+OUTPUT_FILE = ROOT_DIR / "outputs" / "risk_report.csv"
+
+
+# =====================================================
+# 2. REQUIRED INPUT COLUMNS
+# =====================================================
+
+REQUIRED_COLUMNS = [
+    "finding_id",
+    "employee_id",
+    "account_id",
+    "access_id",
+    "access_type",
+    "resource",
+    "privilege",
+    "sensitivity",
+    "identity_status",
+    "access_status",
+    "finding_type",
+    "evidence_ref",
+    "snapshot_id"
+]
+
+
+# Access types found in the synthetic dataset.
+# These are recognized types, not additional risk bonuses.
+KNOWN_ACCESS_TYPES = {
+    "application",
+    "application_account",
+    "cloud",
+    "cloud_permission",
+    "token",
+    "vpn"
+}
+
+
+# =====================================================
+# 3. LOAD CONFIGURATION
+# =====================================================
 
 def load_config():
 
+    if not CONFIG_FILE.exists():
+        raise FileNotFoundError(
+            f"Configuration file not found: {CONFIG_FILE}"
+        )
+
     with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-        return json.load(file)
+        config = json.load(file)
+
+    required_keys = [
+        "risk_weights",
+        "risk_thresholds",
+        "maximum_score"
+    ]
+
+    for key in required_keys:
+        if key not in config:
+            raise ValueError(
+                f"Missing configuration key: {key}"
+            )
+
+    return config
 
 
-# --------------------------------
-# 3. NORMALIZE VALUES
-# --------------------------------
+# =====================================================
+# 4. NORMALIZE INPUT VALUES
+# =====================================================
 
 def normalize(value):
 
@@ -37,9 +90,9 @@ def normalize(value):
     return str(value).strip().lower()
 
 
-# --------------------------------
-# 4. CLASSIFY RISK
-# --------------------------------
+# =====================================================
+# 5. CLASSIFY RISK
+# =====================================================
 
 def classify_risk(score, thresholds):
 
@@ -55,9 +108,9 @@ def classify_risk(score, thresholds):
     return "Low"
 
 
-# --------------------------------
-# 5. CALCULATE RISK
-# --------------------------------
+# =====================================================
+# 6. CALCULATE RISK
+# =====================================================
 
 def calculate_risk(row, config):
 
@@ -67,244 +120,293 @@ def calculate_risk(row, config):
     factors = []
     unknown_values = []
 
-    # Identity status
-    identity = normalize(row["identity_status"])
+    # ---------------------------------------------
+    # Employment / Identity Status
+    # ---------------------------------------------
 
-    if identity in weights["identity_status"]:
+    identity_status = normalize(row["identity_status"])
 
-        points = weights["identity_status"][identity]
-        score += points
+    employment_weights = weights["employment_status"]
 
-        if points > 0:
-            factors.append(f"Identity: {identity} (+{points})")
+    if identity_status in employment_weights:
 
-    else:
-        unknown_values.append("identity_status")
-
-
-    # Privilege
-    privilege = normalize(row["privilege"])
-
-    if privilege in weights["privilege"]:
-
-        points = weights["privilege"][privilege]
-        score += points
-
-        if points > 0:
-            factors.append(f"Privilege: {privilege} (+{points})")
-
-    else:
-        unknown_values.append("privilege")
-
-
-    # Sensitivity
-    sensitivity = normalize(row["sensitivity"])
-
-    if sensitivity in weights["sensitivity"]:
-
-        points = weights["sensitivity"][sensitivity]
-        score += points
-
-        if points > 0:
-            factors.append(f"Sensitivity: {sensitivity} (+{points})")
-
-    else:
-        unknown_values.append("sensitivity")
-
-
-    # Access status
-    status = normalize(row["access_status"])
-
-    if status in weights["access_status"]:
-
-        points = weights["access_status"][status]
-        score += points
-
-        if points > 0:
-            factors.append(f"Access status: {status} (+{points})")
-
-    else:
-        unknown_values.append("access_status")
-
-
-    
-    # Access type
-    access_type = normalize(row["access_type"])
-
-    if access_type in weights["access_type"]:
-
-        points = weights["access_type"][access_type]
+        points = employment_weights[identity_status]
         score += points
 
         if points > 0:
             factors.append(
-                f"Access type: {access_type} (+{points})"
+                f"Identity: {identity_status} (+{points})"
             )
 
-    elif access_type not in [
-        "cloud",
-        "application",
-        "token",
-        "application_on_account",
-        "application_account",
-        "cloud_permission"
-    ]:
+    else:
+        unknown_values.append("identity_status")
+
+    # ---------------------------------------------
+    # Privilege
+    # ---------------------------------------------
+
+    privilege = normalize(row["privilege"])
+
+    privilege_weights = weights["privilege"]
+
+    if privilege in privilege_weights:
+
+        points = privilege_weights[privilege]
+        score += points
+
+        if points > 0:
+            factors.append(
+                f"Privilege: {privilege} (+{points})"
+            )
+
+    else:
+        unknown_values.append("privilege")
+
+    # ---------------------------------------------
+    # Resource Sensitivity
+    # ---------------------------------------------
+
+    sensitivity = normalize(row["sensitivity"])
+
+    sensitivity_weights = weights["sensitivity"]
+
+    if sensitivity in sensitivity_weights:
+
+        points = sensitivity_weights[sensitivity]
+        score += points
+
+        if points > 0:
+            factors.append(
+                f"Sensitivity: {sensitivity} (+{points})"
+            )
+
+    else:
+        unknown_values.append("sensitivity")
+
+    # ---------------------------------------------
+    # Access Status
+    # ---------------------------------------------
+
+    access_status = normalize(row["access_status"])
+
+    status_weights = weights["access_status"]
+
+    if access_status in status_weights:
+
+        points = status_weights[access_status]
+        score += points
+
+        if points > 0:
+            factors.append(
+                f"Access status: {access_status} (+{points})"
+            )
+
+    else:
+        unknown_values.append("access_status")
+
+    # ---------------------------------------------
+    # Access Type
+    # ---------------------------------------------
+
+    access_type = normalize(row["access_type"])
+
+    access_type_weights = weights["access_type"]
+
+    if access_type == "vpn":
+
+        points = access_type_weights.get("vpn", 0)
+        score += points
+
+        if points > 0:
+            factors.append(
+                f"Access type: VPN (+{points})"
+            )
+
+    elif access_type not in KNOWN_ACCESS_TYPES:
+
         unknown_values.append("access_type")
 
+    # ---------------------------------------------
+    # Maximum Score
+    # ---------------------------------------------
 
-
-    # Maximum score
     score = min(score, config["maximum_score"])
 
-    # Risk level
+    # ---------------------------------------------
+    # Risk Classification
+    # ---------------------------------------------
+
     risk_level = classify_risk(
         score,
         config["risk_thresholds"]
     )
 
-    # Manual review
+    # ---------------------------------------------
+    # Manual Review
+    # ---------------------------------------------
+
     review_required = (
-        bool(unknown_values)
-        and config["unknown_values_require_review"]
+        config.get("unknown_values_require_review", True)
+        and len(unknown_values) > 0
     )
 
-    if normalize(row["finding_type"]) in [
-        "unknown_owner",
-        "ambiguous_match"
-    ]:
-        review_required = True
+    # ---------------------------------------------
+    # Generate Explanation
+    # ---------------------------------------------
 
-    # Explanation
+    if factors:
+        factor_text = "; ".join(factors)
+    else:
+        factor_text = "No positive risk factors identified"
+
     if review_required:
 
         rationale = (
             f"Partial assessment: score {score}. "
-            f"Manual review required for: {', '.join(unknown_values)}."
+            f"Manual review required for: "
+            f"{', '.join(unknown_values)}."
         )
 
-        action = (
-            "Investigate missing or ambiguous information and "
-            "confirm ownership before deciding remediation."
+        recommended_action = (
+            "Investigate missing or ambiguous information "
+            "and confirm access ownership before deciding remediation."
+        )
+
+    elif risk_level == "Critical":
+
+        rationale = (
+            f"High-risk residual access detected. "
+            f"Contributing factors: {factor_text}."
+        )
+
+        recommended_action = (
+            "Prioritize immediate access revocation "
+            "and independently verify removal."
+        )
+
+    elif risk_level == "High":
+
+        rationale = (
+            f"Elevated residual access risk. "
+            f"Contributing factors: {factor_text}."
+        )
+
+        recommended_action = (
+            "Review promptly and revoke unnecessary access."
+        )
+
+    elif risk_level == "Medium":
+
+        rationale = (
+            f"Moderate residual access risk. "
+            f"Contributing factors: {factor_text}."
+        )
+
+        recommended_action = (
+            "Review access permissions and remove unnecessary access."
         )
 
     else:
 
         rationale = (
-            f"{row['identity_status']} identity retains "
-            f"{row['access_status']} {row['access_type']} access "
-            f"to {row['resource']} with {row['privilege']} "
-            f"privilege and {row['sensitivity']} sensitivity."
+            f"Lower assessed risk. "
+            f"Contributing factors: {factor_text}."
         )
 
-        if risk_level == "Critical":
-            action = (
-                "Prioritize access revocation and independently verify."
-            )
+        recommended_action = (
+            "Confirm access ownership and monitor until closure."
+        )
 
-        elif risk_level == "High":
-            action = (
-                "Review promptly and revoke unnecessary access."
-            )
-
-        elif risk_level == "Medium":
-            action = (
-                "Investigate and confirm whether access is still required."
-            )
-
-        else:
-            action = (
-                "Document the finding and monitor access status."
-            )
-
-    return pd.Series({
-
+    return {
         "risk_score": score,
         "risk_level": risk_level,
-        "risk_factors": "; ".join(factors),
+        "risk_factors": factor_text,
         "risk_rationale": rationale,
-        "recommended_action": action,
+        "recommended_action": recommended_action,
         "review_required": review_required
+    }
 
-    })
 
+# =====================================================
+# 7. GENERATE RISK REPORT
+# =====================================================
 
-# --------------------------------
-# 6. GENERATE RISK REPORT
-# --------------------------------
+def generate_report(input_file=None, output_file=None):
 
-def generate_report():
-
-    print("Loading findings.csv...")
-
-    if not INPUT_FILE.exists():
-        raise FileNotFoundError(
-            "findings.csv not found. Place Member 1's file "
-            "in the same folder as risk_engine.py."
-        )
-
-    findings = pd.read_csv(INPUT_FILE)
+    input_file = Path(input_file) if input_file else INPUT_FILE
+    output_file = Path(output_file) if output_file else OUTPUT_FILE
 
     config = load_config()
 
-    required_columns = [
-        "finding_id",
-        "employee_id",
-        "account_id",
-        "access_id",
-        "access_type",
-        "resource",
-        "privilege",
-        "sensitivity",
-        "identity_status",
-        "access_status",
-        "finding_type",
-        "evidence_ref",
-        "snapshot_id"
+    if not input_file.exists():
+        raise FileNotFoundError(
+            f"Input findings file not found: {input_file}"
+        )
+
+    print("Loading findings.csv...")
+
+    df = pd.read_csv(input_file)
+
+    # Check required columns
+    missing_columns = [
+        column for column in REQUIRED_COLUMNS
+        if column not in df.columns
     ]
 
-    missing = [
-        column for column in required_columns
-        if column not in findings.columns
-    ]
+    if missing_columns:
+        raise ValueError(
+            f"Missing required columns: {missing_columns}"
+        )
 
-    if missing:
-        raise ValueError(f"Missing columns: {missing}")
+    if df["finding_id"].isna().any():
+        raise ValueError(
+            "Input contains missing finding_id values."
+        )
 
-    # Preserve original finding IDs
-    if findings["finding_id"].isna().any():
-        raise ValueError("Missing finding_id detected.")
-
-    if findings["finding_id"].astype(str).duplicated().any():
-        raise ValueError("Duplicate finding_id detected.")
+    if df["finding_id"].duplicated().any():
+        raise ValueError(
+            "Duplicate finding_id values found in input."
+        )
 
     print("Calculating risk scores...")
 
-    results = findings.apply(
+    # Assess each finding
+    assessments = df.apply(
         lambda row: calculate_risk(row, config),
         axis=1
     )
 
-    # Keep original columns and IDs unchanged
+    assessment_df = pd.DataFrame(
+        assessments.tolist(),
+        index=df.index
+    )
+
+    # Preserve original input columns and finding IDs
     report = pd.concat(
-        [findings.reset_index(drop=True),
-         results.reset_index(drop=True)],
+        [df.copy(), assessment_df],
         axis=1
     )
 
     report["assessment_timestamp"] = (
-        datetime.now(timezone.utc).astimezone().isoformat(
-            timespec="seconds"
-        )
+        datetime.now(timezone.utc).isoformat(timespec="seconds")
     )
 
-    report.to_csv(
-        OUTPUT_FILE,
-        index=False,
-        encoding="utf-8-sig"
+    # Create output directory if it doesn't exist
+    output_file.parent.mkdir(
+        parents=True,
+        exist_ok=True
     )
+
+    report.to_csv(output_file, index=False)
+
+    # Verify IDs have not changed
+    if report["finding_id"].tolist() != df["finding_id"].tolist():
+        raise RuntimeError(
+            "Finding ID verification failed."
+        )
 
     print("\nRisk analysis completed!")
-    print("Total findings:", len(report))
+    print(f"Total findings: {len(report)}")
 
     print("\nRisk distribution:")
     print(report["risk_level"].value_counts())
@@ -314,12 +416,19 @@ def generate_report():
         int(report["review_required"].sum())
     )
 
-    print("\nReport saved:", OUTPUT_FILE)
+    print(f"\nReport saved: {output_file}")
+
+    return report
 
 
-# --------------------------------
-# 7. RUN PROGRAM
-# --------------------------------
+# =====================================================
+# 8. MAIN EXECUTION
+# =====================================================
 
 if __name__ == "__main__":
-    generate_report()
+
+    try:
+        generate_report()
+
+    except Exception as error:
+        print(f"\nERROR: {error}")
