@@ -12,7 +12,7 @@ import pandas as pd
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
 CONFIG_FILE = ROOT_DIR / "config" / "risk_config.json"
-INPUT_FILE = ROOT_DIR / "data" / "findings.csv"
+INPUT_FILE = ROOT_DIR / "outputs" / "findings.csv"
 OUTPUT_FILE = ROOT_DIR / "outputs" / "risk_report.csv"
 
 
