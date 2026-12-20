@@ -1,0 +1,21 @@
+finding_id,access_id,before_status,after_status,verification_status,verification_timestamp,revocation_timestamp,approval_ref,evidence_ref,reason
+F-APP-AAP001,AAP001,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-206B310E,application_access.csv:AAP001,Updated snapshot confirms access is disabled or revoked.
+F-APP-AAP002,AAP002,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-42D5516C,application_access.csv:AAP002,Updated snapshot confirms access is disabled or revoked.
+F-APP-AAP004,AAP004,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-EA06C559,application_access.csv:AAP004,Updated snapshot confirms access is disabled or revoked.
+F-APP-AAP007,AAP007,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-21CAD57B,application_access.csv:AAP007,Updated snapshot confirms access is disabled or revoked.
+F-APP-AAP009,AAP009,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-30B52776,application_access.csv:AAP009,Updated snapshot confirms access is disabled or revoked.
+F-APP-AAP014,AAP014,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-3FE73BBE,application_access.csv:AAP014,Updated snapshot confirms access is disabled or revoked.
+F-APP-AAP018,AAP018,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-C1098FC6,application_access.csv:AAP018,Updated snapshot confirms access is disabled or revoked.
+F-APP-AAP021,AAP021,active,Active,Pending,2026-12-20T14:55:03+00:00,,,application_access.csv:AAP021,Manual review required; Remediation not yet completed; access remains active.
+F-CLOUD-ACD001,ACD001,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-52FB201C,cloud_permissions.csv:ACD001,Updated snapshot confirms access is disabled or revoked.
+F-CLOUD-ACD003,ACD003,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-25EA29BE,cloud_permissions.csv:ACD003,Updated snapshot confirms access is disabled or revoked.
+F-CLOUD-ACD006,ACD006,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-EF55F677,cloud_permissions.csv:ACD006,Updated snapshot confirms access is disabled or revoked.
+F-CLOUD-ACD007,ACD007,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-328E9B66,cloud_permissions.csv:ACD007,Updated snapshot confirms access is disabled or revoked.
+F-CLOUD-ACD010,ACD010,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-0A0AE8EF,cloud_permissions.csv:ACD010,Updated snapshot confirms access is disabled or revoked.
+F-CLOUD-ACD013,ACD013,active,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T13:44:42+00:00,APR-A7C6222A,cloud_permissions.csv:ACD013,Updated snapshot confirms access is disabled or revoked.
+F-TOKEN-ACT001,ACT001,not revoked,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T14:12:03+00:00,,token_inventory.csv:ACT001,Updated snapshot confirms access is disabled or revoked.
+F-TOKEN-ACT003,ACT003,not revoked,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T14:12:03+00:00,,token_inventory.csv:ACT003,Updated snapshot confirms access is disabled or revoked.
+F-TOKEN-ACT005,ACT005,not revoked,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T14:12:03+00:00,,token_inventory.csv:ACT005,Updated snapshot confirms access is disabled or revoked.
+F-TOKEN-ACT006,ACT006,not revoked,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T14:12:03+00:00,,token_inventory.csv:ACT006,Updated snapshot confirms access is disabled or revoked.
+F-TOKEN-ACT008,ACT008,not revoked,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T14:12:03+00:00,,token_inventory.csv:ACT008,Updated snapshot confirms access is disabled or revoked.
+F-TOKEN-ACT009,ACT009,not revoked,Disabled,Verified,2026-12-20T14:55:03+00:00,2026-12-20T14:12:03+00:00,,token_inventory.csv:ACT009,Updated snapshot confirms access is disabled or revoked.
