@@ -130,6 +130,16 @@ The project is divided into four development modules:
 - Member 3: Offboarding and Verification
 - Member 4: Compliance and Audit Assurance
 
-## Project Status
+## **Project Status: Completed — v1.0-submission**
 
-Development and integration in progress.
+The project has successfully completed core development, integration, testing, and functional validation. All four modules are connected through a unified Python CLI entry point.
+
+**Execution:** Successful end-to-end CLI execution.
+
+**Testing:** 32 automated tests passed.
+
+**Assessment:** 20 findings assessed, 20 compliance violations identified, and 7 cases flagged for manual review.
+
+**Outputs:** Findings, risk assessment, verification, compliance report, and audit trail.
+
+**Safety:** Offline simulation using synthetic data only. No real accounts, credentials, or access permissions are modified.
