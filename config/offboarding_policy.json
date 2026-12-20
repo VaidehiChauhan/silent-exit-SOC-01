@@ -1,0 +1,101 @@
+
+{
+  "policies": [
+    {
+      "policy_id": "POL-APP-ACCOUNT-CRITICAL",
+      "access_type": "application_account",
+      "risk_level": "Critical",
+      "deadline_hours": 4,
+      "approval_required": true,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-APP-ACCOUNT-HIGH",
+      "access_type": "application_account",
+      "risk_level": "High",
+      "deadline_hours": 8,
+      "approval_required": true,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-APP-ACCOUNT-MEDIUM",
+      "access_type": "application_account",
+      "risk_level": "Medium",
+      "deadline_hours": 24,
+      "approval_required": false,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-APP-ACCOUNT-LOW",
+      "access_type": "application_account",
+      "risk_level": "Low",
+      "deadline_hours": 24,
+      "approval_required": false,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-CLOUD-CRITICAL",
+      "access_type": "cloud_permission",
+      "risk_level": "Critical",
+      "deadline_hours": 2,
+      "approval_required": true,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-CLOUD-HIGH",
+      "access_type": "cloud_permission",
+      "risk_level": "High",
+      "deadline_hours": 4,
+      "approval_required": true,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-CLOUD-MEDIUM",
+      "access_type": "cloud_permission",
+      "risk_level": "Medium",
+      "deadline_hours": 12,
+      "approval_required": false,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-CLOUD-LOW",
+      "access_type": "cloud_permission",
+      "risk_level": "Low",
+      "deadline_hours": 24,
+      "approval_required": false,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-TOKEN-CRITICAL",
+      "access_type": "application_token",
+      "risk_level": "Critical",
+      "deadline_hours": 4,
+      "approval_required": true,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-TOKEN-HIGH",
+      "access_type": "application_token",
+      "risk_level": "High",
+      "deadline_hours": 8,
+      "approval_required": true,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-TOKEN-MEDIUM",
+      "access_type": "application_token",
+      "risk_level": "Medium",
+      "deadline_hours": 24,
+      "approval_required": true,
+      "evidence_required": true
+    },
+    {
+      "policy_id": "POL-TOKEN-LOW",
+      "access_type": "application_token",
+      "risk_level": "Low",
+      "deadline_hours": 24,
+      "approval_required": true,
+      "evidence_required": true
+    }
+  ]
+}

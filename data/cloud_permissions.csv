@@ -1,0 +1,16 @@
+﻿access_id,employee_id,account_id,cloud_provider,resource,role,access_status,privilege,sensitivity
+ACD001,EMP001,CLOUD001,AWS,Finance-Storage,Administrator,Active,admin,high
+ACD002,EMP002,CLOUD002,AWS,HR-Storage,ReadOnly,Active,read,medium
+ACD003,EMP003,CLOUD003,Azure,IT-Dev,Contributor,Active,write,medium
+ACD004,EMP004,CLOUD004,AWS,Engineering-Prod,ReadOnly,Disabled,read,high
+ACD005,EMP005,CLOUD005,AWS,Engineering-Dev,Developer,Active,write,low
+ACD006,EMP007,CLOUD006,Azure,Sales-Data,Owner,Active,admin,high
+ACD007,EMP009,CLOUD007,AWS,Vendor-Archive,ReadOnly,Active,read,medium
+ACD008,EMP010,CLOUD008,Azure,Security-Logs,SecurityReader,Active,read,high
+ACD009,EMP011,CLOUD009,AWS,Finance-Reports,ReadOnly,Disabled,read,high
+ACD010,EMP014,CLOUD010,AWS,HR-Records,Administrator,Active,admin,high
+ACD011,EMP015,CLOUD011,GCP,IT-Projects,Editor,Active,write,medium
+ACD012,EMP016,CLOUD012,Azure,Marketing-Assets,Reader,Disabled,read,low
+ACD013,EMP018,CLOUD013,AWS,Security-Vault,Administrator,Active,admin,high
+ACD014,EMP019,CLOUD014,GCP,Sales-Dashboard,Viewer,Active,read,low
+ACD015,EMP020,CLOUD015,Azure,Legal-Docs,Reader,Active,read,high

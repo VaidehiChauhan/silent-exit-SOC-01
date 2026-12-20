@@ -1,0 +1,21 @@
+finding_id,employee_id,account_id,access_id,access_type,resource,privilege,sensitivity,identity_status,access_status,finding_type,evidence_ref,snapshot_id
+F-APP-AAP001,EMP001,ACC001,AAP001,application_account,GitHub,admin,high,terminated,active,residual_access,application_access.csv:AAP001,SNAP-20261220T194152Z
+F-APP-AAP002,EMP001,ACC002,AAP002,application_account,Jira,write,high,terminated,active,residual_access,application_access.csv:AAP002,SNAP-20261220T194152Z
+F-APP-AAP004,EMP003,ACC004,AAP004,application_account,Confluence,write,medium,expired,active,residual_access,application_access.csv:AAP004,SNAP-20261220T194152Z
+F-APP-AAP007,EMP007,ACC007,AAP007,application_account,Salesforce,write,high,terminated,active,residual_access,application_access.csv:AAP007,SNAP-20261220T194152Z
+F-APP-AAP009,EMP009,ACC009,AAP009,application_account,Jira,read,medium,expired,active,residual_access,application_access.csv:AAP009,SNAP-20261220T194152Z
+F-APP-AAP014,EMP014,ACC014,AAP014,application_account,Jira,admin,high,terminated,active,residual_access,application_access.csv:AAP014,SNAP-20261220T194152Z
+F-APP-AAP018,EMP018,ACC018,AAP018,application_account,GitHub,write,high,terminated,active,residual_access,application_access.csv:AAP018,SNAP-20261220T194152Z
+F-APP-AAP021,,ACC021,AAP021,application_account,Jira,unknown,unknown,unknown,active,orphan_account,application_access.csv:AAP021,SNAP-20261220T194152Z
+F-CLOUD-ACD001,EMP001,CLOUD001,ACD001,cloud_permission,Finance-Storage,admin,high,terminated,active,residual_access,cloud_permissions.csv:ACD001,SNAP-20261220T194152Z
+F-CLOUD-ACD003,EMP003,CLOUD003,ACD003,cloud_permission,IT-Dev,write,medium,expired,active,residual_access,cloud_permissions.csv:ACD003,SNAP-20261220T194152Z
+F-CLOUD-ACD006,EMP007,CLOUD006,ACD006,cloud_permission,Sales-Data,admin,high,terminated,active,residual_access,cloud_permissions.csv:ACD006,SNAP-20261220T194152Z
+F-CLOUD-ACD007,EMP009,CLOUD007,ACD007,cloud_permission,Vendor-Archive,read,medium,expired,active,residual_access,cloud_permissions.csv:ACD007,SNAP-20261220T194152Z
+F-CLOUD-ACD010,EMP014,CLOUD010,ACD010,cloud_permission,HR-Records,admin,high,terminated,active,residual_access,cloud_permissions.csv:ACD010,SNAP-20261220T194152Z
+F-CLOUD-ACD013,EMP018,CLOUD013,ACD013,cloud_permission,Security-Vault,admin,high,terminated,active,residual_access,cloud_permissions.csv:ACD013,SNAP-20261220T194152Z
+F-TOKEN-ACT001,EMP001,,ACT001,application_token,GitHub,unknown,unknown,terminated,not revoked,residual_access,token_inventory.csv:ACT001:TOK001,SNAP-20261220T194152Z
+F-TOKEN-ACT003,EMP003,,ACT003,application_token,Confluence,unknown,unknown,expired,not revoked,residual_access,token_inventory.csv:ACT003:TOK003,SNAP-20261220T194152Z
+F-TOKEN-ACT005,EMP007,,ACT005,application_token,Salesforce,unknown,unknown,terminated,not revoked,residual_access,token_inventory.csv:ACT005:TOK005,SNAP-20261220T194152Z
+F-TOKEN-ACT006,EMP009,,ACT006,application_token,Jira,unknown,unknown,expired,not revoked,residual_access,token_inventory.csv:ACT006:TOK006,SNAP-20261220T194152Z
+F-TOKEN-ACT008,EMP014,,ACT008,application_token,Jira,unknown,unknown,terminated,not revoked,residual_access,token_inventory.csv:ACT008:TOK008,SNAP-20261220T194152Z
+F-TOKEN-ACT009,EMP018,,ACT009,application_token,GitHub,unknown,unknown,terminated,not revoked,residual_access,token_inventory.csv:ACT009:TOK009,SNAP-20261220T194152Z
